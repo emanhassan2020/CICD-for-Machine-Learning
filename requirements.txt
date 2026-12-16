@@ -1,3 +1,5 @@
 black
 scikit-learn
+pandas
 skops
+
