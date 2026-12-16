@@ -29,9 +29,12 @@ jobs:
           cp ./Results/model_results.png /tmp/model_results_${{ github.sha }}.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git fetch origin cml-assets || true
-          git checkout cml-assets || git checkout --orphan cml-assets
-          git rm -rf . || true
+          if git fetch origin cml-assets; then
+            git checkout -B cml-assets origin/cml-assets
+          else
+            git checkout --orphan cml-assets
+            git rm -rf . || true
+          fi
           cp /tmp/model_results_${{ github.sha }}.png model_results_${{ github.sha }}.png
           git add model_results_${{ github.sha }}.png
           git commit -m "Upload confusion matrix for ${{ github.sha }}"
