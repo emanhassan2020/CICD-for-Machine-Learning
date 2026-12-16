@@ -63,6 +63,7 @@ plt.savefig("./Results/model_results.png", dpi=120)
 import skops.io as sio
 
 sio.dump(pipe, "./Model/drug_pipeline.skops")
+print("Saved model:", os.listdir("Model")))
 
 untrusted_types = sio.get_untrusted_types(file="Model/drug_pipeline.skops")
 sio.load("Model/drug_pipeline.skops", trusted=untrusted_types)
