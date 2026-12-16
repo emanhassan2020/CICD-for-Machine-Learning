@@ -64,5 +64,5 @@ import skops.io as sio
 
 sio.dump(pipe, "Model/drug_pipeline.skops")
 
-untrusted_types = sio.get_untrusted_types(file="/content/drive/MyDrive/ColabCode/CICD-for-Machine-Learning/Model/drug_pipeline.skops")
-sio.load("/content/drive/MyDrive/ColabCode/CICD-for-Machine-Learning/Model/drug_pipeline.skops", trusted=untrusted_types)
+untrusted_types = sio.get_untrusted_types(file="Model/drug_pipeline.skops")
+sio.load("Model/drug_pipeline.skops", trusted=untrusted_types)
