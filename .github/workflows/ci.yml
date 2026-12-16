@@ -1,23 +1,44 @@
 name: Continuous Integration
-on: 
-  push: 
+on:
+  push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: iterative/setup-cml@v2
+        with:
+          vega: false
       - name: Install Packages
         run: make install
       - name: Format
         run: make format
       - name: Train
         run: make train
+      - name: Publish Plot Asset
+        run: |
+          cp ./Results/model_results.png /tmp/model_results_${{ github.sha }}.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git fetch origin cml-assets || true
+          git checkout cml-assets || git checkout --orphan cml-assets
+          git rm -rf . || true
+          cp /tmp/model_results_${{ github.sha }}.png model_results_${{ github.sha }}.png
+          git add model_results_${{ github.sha }}.png
+          git commit -m "Upload confusion matrix for ${{ github.sha }}"
+          git push origin cml-assets
+          git checkout -
       - name: Evaluation
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLOT_URL: https://githubusercontent.com{{ github.repository }}/cml-assets/model_results_${{ github.sha }}.png
         run: make eval
