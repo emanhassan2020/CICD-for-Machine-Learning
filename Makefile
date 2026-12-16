@@ -15,4 +15,4 @@ eval:
 	echo '\n## Confusion Matrix Plot' >> report.md
 	echo '![Confusion Matrix](./Results/model_results.png)' >> report.md
 	
-	cml comment create report.md
+	cml comment create --publish=false report.md
